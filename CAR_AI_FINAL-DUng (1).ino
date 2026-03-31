@@ -30,13 +30,13 @@ const int in4 = 8;
 const int enb = 10;
 
 // ==================== MACRO CHIỀU QUAY ====================
-#define MOTOR_A_FORWARD()  { digitalWrite(in1, HIGH); digitalWrite(in2, LOW);  } //BÊN PHẢI NGƯỜI NGỒI XE
-#define MOTOR_A_BACKWARD() { digitalWrite(in1, LOW);  digitalWrite(in2, HIGH); } 
+#define MOTOR_A_FORWARD()  { digitalWrite(in1, LOW); digitalWrite(in2, HIGH);  } //BÊN PHẢI NGƯỜI NGỒI XE
+#define MOTOR_A_BACKWARD() { digitalWrite(in1, HIGH);  digitalWrite(in2, LOW); } 
 #define MOTOR_A_STOP()     { digitalWrite(in1, LOW);  digitalWrite(in2, LOW);  } 
 
 // ==================== MOTOR B = TRÁI (theo hướng người ngồi) ====================
-#define MOTOR_B_FORWARD()  { digitalWrite(in3, HIGH); digitalWrite(in4, LOW);  } //BÊN TRÁI NGƯỜI NGỒI XE
-#define MOTOR_B_BACKWARD() { digitalWrite(in3, LOW);  digitalWrite(in4, HIGH); } 
+#define MOTOR_B_FORWARD()  { digitalWrite(in3, LOW); digitalWrite(in4, HIGH);  } //BÊN TRÁI NGƯỜI NGỒI XE
+#define MOTOR_B_BACKWARD() { digitalWrite(in3, HIGH);  digitalWrite(in4, LOW); } 
 #define MOTOR_B_STOP()     { digitalWrite(in3, LOW);  digitalWrite(in4, LOW);  } 
 
 bool checkOutLined = true;
@@ -113,7 +113,7 @@ unsigned long currentTime = millis();
   }
   
 
-  if (distance > 0 && distance <= 40) {
+  if (distance > 0 && distance <= 25) {
     stopCar();
    while (!CheckBienBao) {
         CheckFinish = false;
@@ -141,7 +141,7 @@ unsigned long currentTime = millis();
           else if (msg.indexOf("Right") != -1 && confidence > 85.0) {
               CheckOj = true;
               CheckBienBao = true;
-              searchForLine();
+              searchForLineIn();
              }
            }
         }
