@@ -141,6 +141,7 @@ static camera_config_t camera_config = {
     .grab_mode = CAMERA_GRAB_WHEN_EMPTY,
 };
 
+
 /* Function definitions ------------------------------------------------------- */
 bool ei_camera_init(void);
 void ei_camera_deinit(void);
@@ -379,6 +380,7 @@ bool ei_camera_capture(uint32_t img_width, uint32_t img_height, uint8_t *out_buf
         || (img_height != EI_CAMERA_RAW_FRAME_BUFFER_ROWS)) {
         do_resize = true;
     }
+
 
     if (do_resize) {
         ei::image::processing::crop_and_interpolate_rgb888(
